@@ -1,0 +1,25 @@
+cat <<EOF > .gitignore
+# R y Swirlify
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+.swirlify
+MANIFEST.bak
+
+# Datos delicados y configuración
+.Renviron
+.env
+auth_token*
+.ssh/
+
+# Basura de Ubuntu/Linux y Editores
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+*.swp
+*.swo
+.DS_Store
+EOF

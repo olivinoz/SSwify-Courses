@@ -1,0 +1,177 @@
+- Class: meta
+  Course: "SSwify-Courses"
+  Lesson: El_Tablero_de_Control_Espacial
+  Author: Osvaldo (olivinoz)
+  Type: Standard
+  Organization: GEOZ (Academy)
+  Version: 0.1
+
+- Class: text
+  Output: |
+    ¡Bienvenido/a al curso de Fundamentos Geoespaciales!
+    
+    "RStudio es como el tablero de un avión, hay muchos 
+    paneles, pero hoy nos enfocaremos en tres: 
+    la Consola, el Entorno y la Ayuda."
+
+- Class: text
+  Output: |
+    "Imagina que estás cocinando. La CONSOLA donde estás leyendo esto 
+    es como una sartén en la que todo se cocina al instante."
+    
+- Class: text
+  Output: |
+    "La ventana SCRIPT (arriba a la izquierda) es como tu libro de recetas,
+    donde anotas los pasos para poder repetirlos mañana."
+
+- Class: mult_question
+  Output: |
+    "Entonces, si quieres que tu análisis de mapas se pueda repetir el
+    próximo mes, ¿dónde deberías escribir tu código principalmente?"
+  AnswerChoices: En la Consola;En el Script;En el panel de Ayuda
+  CorrectAnswer: En the Script
+  AnswerTests: omnitest(correctVal='En el Script')
+  Hint: Recuerda que la receta se guarda en el libro, no en la sartén.
+
+- Class: text
+  Output: |
+    "¡Exacto! Aunque hoy usemos la CONSOLA para practicar,
+    en el día a día escribirás en el SCRIPT y enviarás las instrucciones
+    con: 
+    
+    'Ctrl + Enter'".
+
+- Class: cmd_question
+  Output: |
+    "Ahora que estamos en la CONSOLA, vamos a pedir ayuda." 
+    
+    "No hace falta memorizar nada, ya que R incluye un manual para cada función. Si necesitas ayuda
+    con alguna, utiliza el comando 'help()'."
+
+    "Por ejemplo, para saber qué hace la función 'st_read' 
+    (la herramienta principal para datos geográficos en R) 
+    escribe su nombre dentro de help():"
+  CorrectAnswer: help(st_read)
+  AnswerTests: omnitest(correctExpr='help(st_read)')
+  Hint: "Escribe el nombre de la función dentro de 'help()'"
+
+- Class: text
+  Output: |
+    "¿Viste el panel de la derecha (Help)?... Ahí se muestra el manual de 'st_read'."
+    
+    Casi todos los documentos siguen este orden estándar:
+
+    - Descripción: ¿Qué hace la función?
+
+    - Uso: ¿Cómo se escribe la función?
+
+    - Argumentos: ¿Qué información necesita la función para funcionar?
+
+    - Detalles: Explicación técnica de cómo funciona la función.
+
+    - Valor: ¿Qué devuelve la función?
+
+- Class: text
+  Output: |    
+    "Tip: No te compliques; ve directo a la sección Examples al final de la ayuda. Ahí 
+    encontrarás código listo para copiar, pegar y ver la función en acción. ¡Vale oro!"
+
+- Class: cmd_question
+  Output: |
+    "Uno de nuestros mejores amigos es '?'. Lo usamos para pedir ayuda porque es
+    el atajo más rápido. También usamos '??' para buscar funciones que contienen
+    un nombre específico." 
+    
+    "Escribe '??' seguido del nombre de la función 'st_crs':"
+  CorrectAnswer: ??st_crs
+  AnswerTests: omnitest(correctExpr='??st_crs')
+  Hint: Escribe '??' deguido del nombre de la función.
+
+- Class: text
+  Output: |    
+    Si haces "clic" en el nombre de la función desplegarás de nueva cuenta
+    su manual.
+
+- Class: text
+  Output: |
+    "Nota que RStudio es inteligente: lo que pides en la 
+    CONSOLA se muestra en los paneles laterales."
+
+- Class: mult_question
+  Output: |
+    "Mira ahora el panel 'Environment' (arriba a la derecha). 
+    He cargado un objeto llamado 'POI'. 'Haz clic' en el."
+    
+    "¿Cuántas variables (columnas) tiene este objeto?"
+  AnswerChoices: 1;2;10;Ninguna
+  CorrectAnswer: 2
+  AnswerTests: omnitest(correctVal='2')
+  Hint: El panel dice '1 obs. of 2 variables'.
+
+- Class: text
+  Output: |
+    "¡Es correcto! Los objetos 'sf' son tablas inteligentes: tienen datos 
+    (numéricos y descriptivos) y una geometría (las coordenadas)."
+
+- Class: cmd_question
+  Output: |
+    "Ahora, echemos un vistazo a la tabla que creamos a partir del objeto POI
+    escribiendo: 'View(POI)'"
+  CorrectAnswer: View(POI)
+  AnswerTests: omnitest(correctExpr='View(POI)')
+  Hint: Escribe View(POI) y pulsa Enter.
+
+- Class: text
+  Output: |
+    "Se ha desplegado una tabla con el nombre de las dos variables del
+    objeto POI: 'lugar' y 'geometría'."
+
+- Class: cmd_question
+  Output: |
+    "Ahora hagamos nuestro primer mapa básico."
+
+    "La función 'plot()' dibuja lo que esté en memoria. 
+    Intenta dibujar el objeto 'POI':"
+  CorrectAnswer: plot(POI)
+  AnswerTests: omnitest(correctExpr='plot(POI)')
+  Hint: Escribe plot(POI) y pulsa Enter.
+
+- Class: text
+  Output: |
+    "¡Mira el panel de 'Plots'! Acabas de visualizar un punto en el espacio.
+    Parece simple, pero R ya sabe que ese punto está en un 
+    lugar real del planeta."
+
+- Class: mult_question
+  Output: |
+    "Para terminar: Si cierras RStudio y vuelves a entrar, 
+    ¿dónde deberías guardar tu código para no perderlo?""
+  AnswerChoices: En la Consola;En un Script (.R);En el panel de Ayuda;No se puede guardar
+  CorrectAnswer: En un Script (.R)
+  AnswerTests: omnitest(correctVal='En un Script (.R)')
+  Hint: La consola olvida, el script recuerda.
+
+- Class: text
+  Output: |
+    ¡Excelente trabajo!
+    
+    Hoy hemos configurado tu tablero de control:
+    
+    - La CONSOLA para ejecutar y el SCRIPT para guardar.
+    
+    - El panel de AYUDA para descubrir funciones como 'st_read'.
+    
+    - El ENTORNO para vigilar tus objetos espaciales ('sf').
+    
+    - Y el panel de PLOTS para ver tus mapas.
+
+- Class: text
+  Output: |
+    "Has dado tu primer paso en el análisis de datos 
+    geoespaciales con R." 
+    
+    "En la siguiente lección, 
+    dejaremos de ver puntos aislados y empezaremos a 
+    cargar capas completas de información."
+    
+    "¡Nos vemos!"
